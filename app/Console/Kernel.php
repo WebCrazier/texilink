@@ -12,7 +12,13 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        // $schedule->command('inspire')->hourly();
+        $schedule->call(function () {
+            (new \App\Http\Controllers\EmailController)->sendExpiryEmails();
+        })->days() ; // Change this to everyMinute()
+
+        $schedule->command('invoices:generate-monthly')->monthly();
+
+        $schedule->command('invoices:send-reminders')->daily();
     }
 
     /**

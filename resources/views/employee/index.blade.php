@@ -1,37 +1,22 @@
 @extends('home')
+
 @section('content')
     <!-- Modal -->
     <div class="modal fade" id="usercreate" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel1">Add User</h5>
-                    <button
-                        type="button"
-                        class="btn-close"
-                        data-bs-dismiss="modal"
-                        aria-label="Close"></button>
+                    <h5 class="modal-title" id="exampleModalLabel1">Add Employee</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <form action="{{ route('employee-store') }}" method="post" class="p-4 border rounded shadow" style="max-width: 900px; margin: auto;">
                     @csrf
                     <div class="modal-body">
-                        <!-- User Selection -->
-                        <div class="row mb-3">
-                            <div class="col mb-0">
-                                <label for="user" class="form-label">Select User</label>
-                                <select class="form-control" name="user_id" id="user_id" required>
-                                    @foreach($users as $user)
-                                        <option value="{{ $user->id }}">{{ $user->name }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
-
                         <!-- Personal Details -->
                         <div class="row g-4 mb-3">
                             <div class="col mb-0">
                                 <label for="nameBasic" class="form-label">First Name</label>
-                                <input type="text" name="first_name" id="nameBasic" class="form-control" placeholder="Enter First Name" />
+                                <input type="text" name="first_name" id="nameBasic" class="form-control" placeholder="Enter First Name" required />
                             </div>
                             <div class="col mb-0">
                                 <label for="middle_name" class="form-label">Middle Name</label>
@@ -42,47 +27,50 @@
                         <div class="row g-4 mb-3">
                             <div class="col mb-0">
                                 <label for="last_name" class="form-label">Last Name</label>
-                                <input type="text" name="last_name" id="last_name" class="form-control" placeholder="Enter Last Name" />
+                                <input type="text" name="last_name" id="last_name" class="form-control" placeholder="Enter Last Name" required />
                             </div>
                             <div class="col mb-0">
                                 <label for="known_as" class="form-label">Known as</label>
-                                <input type="text" name="known_as" id="known_as" class="form-control" placeholder="Enter Known as" />
+                                <input type="text" name="known_as" id="known_as" class="form-control" placeholder="Enter Known as" required />
                             </div>
                         </div>
 
                         <div class="row g-4 mb-3">
                             <div class="col mb-0">
                                 <label for="id_number" class="form-label">ID Number</label>
-                                <input type="text" name="id_number" id="id_number" class="form-control" placeholder="Enter ID Number" />
+                                <input type="text" name="id_number" id="id_number" class="form-control" placeholder="Enter ID Number" required minlength="13" maxlength="13" pattern="\d{13}" />
+                                <small class="form-text text-muted">Must be exactly 13 digits.</small>
                             </div>
                             <div class="col mb-0">
                                 <label for="primary_phone" class="form-label">Primary Phone</label>
-                                <input type="text" name="primary_phone" id="primary_phone" class="form-control" placeholder="Enter Primary Phone" />
+                                <input type="text" name="primary_phone" id="primary_phone" class="form-control" placeholder="Enter Primary Phone" required pattern="(\+27\d{9}|0\d{9})" maxlength="12" />
+                                <small class="form-text text-muted">Format: +27XXXXXXXXX (9 digits) or 0XXXXXXXXX (10 digits)</small>
                             </div>
                         </div>
 
                         <div class="row g-4 mb-3">
                             <div class="col mb-0">
                                 <label for="secondary_phone" class="form-label">Secondary Phone</label>
-                                <input type="text" name="secondary_phone" id="secondary_phone" class="form-control" placeholder="Enter Secondary Phone" />
+                                <input type="text" name="secondary_phone" id="secondary_phone" class="form-control" placeholder="Enter Secondary Phone" required pattern="(\+27\d{9}|0\d{9})" maxlength="12" />
+                                <small class="form-text text-muted">Format: +27XXXXXXXXX (9 digits) or 0XXXXXXXXX (10 digits)</small>
                             </div>
                         </div>
 
                         <div class="row mb-3">
                             <div class="col">
                                 <label for="address" class="form-label">Address</label>
-                                <textarea id="address" name="address" class="form-control" placeholder="Enter Your Address"></textarea>
+                                <textarea id="address" name="address" class="form-control" placeholder="Enter Your Address" required></textarea>
                             </div>
                         </div>
 
                         <div class="row g-4 mb-3">
                             <div class="col mb-0">
                                 <label for="next_of_kin" class="form-label">Next Of Kin</label>
-                                <input type="text" name="next_of_kin" id="next_of_kin" class="form-control" placeholder="Enter Next Of Kin" />
+                                <input type="text" name="next_of_kin" id="next_of_kin" class="form-control" placeholder="Enter Next Of Kin" required />
                             </div>
                             <div class="col mb-0">
                                 <label for="next_of_kin_phone" class="form-label">Next Of Kin Phone</label>
-                                <input type="text" name="next_of_kin_phone" id="next_of_kin_phone" class="form-control" placeholder="Enter Next Of Kin Phone" />
+                                <input type="text" name="next_of_kin_phone" id="next_of_kin_phone" class="form-control" placeholder="Enter Next Of Kin Phone" required pattern="(\+27\d{9}|0\d{9})" maxlength="12" />
                             </div>
                         </div>
 
@@ -90,7 +78,7 @@
                         <div class="row g-4 mb-3">
                             <div class="col mb-0">
                                 <label for="emailBasic" class="form-label">Email</label>
-                                <input type="email" name="email" id="emailBasic" class="form-control" placeholder="xxxx@xxx.xx" />
+                                <input type="email" name="email" id="emailBasic" class="form-control" placeholder="xxxx@xxx.xx" required />
                             </div>
 
                             <!-- Role Selection -->
@@ -116,7 +104,7 @@
                                 </div>
                                 <div class="col mb-0">
                                     <label for="license_first_issue" class="form-label">License First Issue</label>
-                                    <input type="date" name="license_first_issue"  id="license_first_issue" class="form-control" />
+                                    <input type="date" name="license_first_issue" id="license_first_issue" class="form-control" />
                                 </div>
                             </div>
 
@@ -167,6 +155,7 @@
             </div>
         </div>
     </div>
+
     <div class="row">
         <div class="card">
             <div class="card-header flex-column flex-md-row">
@@ -221,27 +210,11 @@
                                 <div class="modal-content">
                                     <div class="modal-header">
                                         <h5 class="modal-title" id="exampleModalLabel1">Update Employee</h5>
-                                        <button
-                                            type="button"
-                                            class="btn-close"
-                                            data-bs-dismiss="modal"
-                                            aria-label="Close"></button>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                     </div>
                                     <form action="{{ route('employee-update', ['id' => $employee->id])}}" method="post" class="p-4 border rounded shadow" style="max-width: 900px; margin: auto;">
                                         @csrf
                                         <div class="modal-body">
-                                            <!-- User Selection -->
-                                            <div class="row mb-3">
-                                                <div class="col mb-0">
-                                                    <label for="user" class="form-label">Select User</label>
-                                                    <select class="form-control" name="user_id" id="user_id" required>
-                                                        @foreach($users as $user)
-                                                            <option value="{{ $user->id }}">{{ $user->name }}</option>
-                                                        @endforeach
-                                                    </select>
-                                                </div>
-                                            </div>
-
                                             <!-- Personal Details -->
                                             <div class="row g-4 mb-3">
                                                 <div class="col mb-0">
@@ -257,7 +230,7 @@
                                             <div class="row g-4 mb-3">
                                                 <div class="col mb-0">
                                                     <label for="last_name" class="form-label">Last Name</label>
-                                                    <input type="text" name="last_name" id="last_name" value="{{ $employee->last_name }}" class="form-control" placeholder="Enter Last Name" />
+                                                    <input type="text" name="last_name" value="{{ $employee->last_name }}" id="last_name" class="form-control" placeholder="Enter Last Name" />
                                                 </div>
                                                 <div class="col mb-0">
                                                     <label for="known_as" class="form-label">Known as</label>
@@ -268,18 +241,21 @@
                                             <div class="row g-4 mb-3">
                                                 <div class="col mb-0">
                                                     <label for="id_number" class="form-label">ID Number</label>
-                                                    <input type="text" name="id_number" value="{{ $employee->id_number }}" id="id_number" class="form-control" placeholder="Enter ID Number" />
+                                                    <input type="text" name="id_number" value="{{ $employee->id_number }}" id="id_number" class="form-control" placeholder="Enter ID Number" required minlength="13" maxlength="13" pattern="\d{13}" />
+                                                    <small class="form-text text-muted">Must be exactly 13 digits.</small>
                                                 </div>
                                                 <div class="col mb-0">
                                                     <label for="primary_phone" class="form-label">Primary Phone</label>
-                                                    <input type="text" name="primary_phone" value="{{ $employee->primary_phone }}" id="primary_phone" class="form-control" placeholder="Enter Primary Phone" />
+                                                    <input type="text" name="primary_phone" value="{{ $employee->primary_phone }}" id="primary_phone" class="form-control" placeholder="Enter Primary Phone" required pattern="(\+27\d{9}|0\d{9})" maxlength="12" />
+                                                    <small class="form-text text-muted">Format: +27XXXXXXXXX (9 digits) or 0XXXXXXXXX (10 digits)</small>
                                                 </div>
                                             </div>
 
                                             <div class="row g-4 mb-3">
                                                 <div class="col mb-0">
                                                     <label for="secondary_phone" class="form-label">Secondary Phone</label>
-                                                    <input type="text" name="secondary_phone" value="{{ $employee->secondary_phone }}" id="secondary_phone" class="form-control" placeholder="Enter Secondary Phone" />
+                                                    <input type="text" name="secondary_phone" value="{{ $employee->secondary_phone }}" id="secondary_phone" class="form-control" placeholder="Enter Secondary Phone" required pattern="(\+27\d{9}|0\d{9})" maxlength="12" />
+                                                    <small class="form-text text-muted">Format: +27XXXXXXXXX (9 digits) or 0XXXXXXXXX (10 digits)</small>
                                                 </div>
                                             </div>
 
@@ -297,7 +273,7 @@
                                                 </div>
                                                 <div class="col mb-0">
                                                     <label for="next_of_kin_phone" class="form-label">Next Of Kin Phone</label>
-                                                    <input type="text" name="next_of_kin_phone" value="{{ $employee->next_of_kin_phone }}" id="next_of_kin_phone" class="form-control" placeholder="Enter Next Of Kin Phone" />
+                                                    <input type="text" name="next_of_kin_phone" value="{{ $employee->next_of_kin_phone }}" id="next_of_kin_phone" class="form-control" placeholder="Enter Next Of Kin Phone" required pattern="(\+27\d{9}|0\d{9})" maxlength="12" />
                                                 </div>
                                             </div>
 
@@ -313,11 +289,11 @@
                                                     <label for="role" class="form-label">Role</label>
                                                     <select class="form-control" name="role" id="role" required>
                                                         <option value="">Select Role</option>
-                                                        <option value="driver">Driver</option>
-                                                        <option value="driver_assistant">Driver Assistant</option>
-                                                        <option value="rank_marshal">Rank Marshal</option>
-                                                        <option value="route_patrol">Route Patrol</option>
-                                                        <option value="hlokomela">Law Enforcement (Hlokomela)</option>
+                                                        <option value="driver" {{ $employee->role == 'driver' ? 'selected' : '' }}>Driver</option>
+                                                        <option value="driver_assistant" {{ $employee->role == 'driver_assistant' ? 'selected' : '' }}>Driver Assistant</option>
+                                                        <option value="rank_marshal" {{ $employee->role == 'rank_marshal' ? 'selected' : '' }}>Rank Marshal</option>
+                                                        <option value="route_patrol" {{ $employee->role == 'route_patrol' ? 'selected' : '' }}>Route Patrol</option>
+                                                        <option value="hlokomela" {{ $employee->role == 'hlokomela' ? 'selected' : '' }}>Law Enforcement (Hlokomela)</option>
                                                     </select>
                                                 </div>
                                             </div>
@@ -365,41 +341,25 @@
                                             </div>
                                         </div>
                                     </form>
-
-
                                 </div>
                             </div>
                         </div>
-                        {{--  View Model  --}}
 
+                        {{--  View Model  --}}
                         <div class="modal fade" id="userview{{$employee->id}}" tabindex="-1" aria-hidden="true">
                             <div class="modal-dialog" role="document">
                                 <div class="modal-content">
                                     <div class="modal-header">
                                         <h5 class="modal-title" id="exampleModalLabel1">View Employee</h5>
-                                        <button
-                                            type="button"
-                                            class="btn-close"
-                                            data-bs-dismiss="modal"
-                                            aria-label="Close"></button>
-                                    </div>
-                                    <div class="d-flex ">
-                                        <h5 class="pe-4">User Name</h5>
-                                        <h6>{{$dummyEmployeeNames}}</h6>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                     </div>
                                     <form action="{{ route('employee-update', ['id' => $employee->id]) }}" method="post" class="p-4 border rounded shadow" style="max-width: 900px; margin: auto;">
                                         @csrf
                                         <div class="modal-body">
-                                            <!-- User Selection -->
-                                            <div class="row mb-3">
-                                                <div class="col mb-0">
-                                                    <label for="user" class="form-label">Select User</label>
-                                                    <select class="form-control" name="user_id" id="user_id" required disabled>
-                                                        @foreach($users as $user)
-                                                            <option value="{{ $user->id }}" {{ $user->id == $employee->user_id ? 'selected' : '' }}>{{ $user->name }}</option>
-                                                        @endforeach
-                                                    </select>
-                                                </div>
+                                            <!-- Display the last 3 digits of the last name and 5 random numbers in the center -->
+                                            <div class="text-center mb-3">
+                                                <strong>User Info:</strong>
+                                                <span>{{ substr($employee->last_name, -3) . str_pad(rand(0, 99999), 5, '0', STR_PAD_LEFT) }}</span>
                                             </div>
 
                                             <!-- Personal Details -->
@@ -417,7 +377,7 @@
                                             <div class="row g-4 mb-3">
                                                 <div class="col mb-0">
                                                     <label for="last_name" class="form-label">Last Name</label>
-                                                    <input type="text" name="last_name" id="last_name" value="{{ $employee->last_name }}" class="form-control" placeholder="Enter Last Name" readonly />
+                                                    <input type="text" name="last_name" value="{{ $employee->last_name }}" id="last_name" class="form-control" placeholder="Enter Last Name" readonly />
                                                 </div>
                                                 <div class="col mb-0">
                                                     <label for="known_as" class="form-label">Known as</label>
@@ -482,41 +442,43 @@
                                                 </div>
                                             </div>
 
-                                            <!-- License-related fields (Hidden initially, only shown for drivers) -->
-                                            <div id="" style="">
-                                                <div class="row g-4 mb-3">
-                                                    <div class="col mb-0">
-                                                        <label for="license_number" class="form-label">License Number</label>
-                                                        <input type="text" name="license_number" value="{{ $employee->license_number }}" id="license_number" class="form-control" placeholder="Enter License Number" readonly />
+                                            <!-- License-related fields -->
+                                            @if($employee->role == 'driver')
+                                                <div id="driver-fields">
+                                                    <div class="row g-4 mb-3">
+                                                        <div class="col mb-0">
+                                                            <label for="license_number" class="form-label">License Number</label>
+                                                            <input type="text" name="license_number" value="{{ $employee->license_number }}" id="license_number" class="form-control" placeholder="Enter License Number" readonly />
+                                                        </div>
+                                                        <div class="col mb-0">
+                                                            <label for="license_first_issue" class="form-label">License First Issue</label>
+                                                            <input type="date" name="license_first_issue" value="{{ $employee->license_first_issue }}" id="license_first_issue" class="form-control" readonly />
+                                                        </div>
                                                     </div>
-                                                    <div class="col mb-0">
-                                                        <label for="license_first_issue" class="form-label">License First Issue</label>
-                                                        <input type="date" name="license_first_issue" value="{{ $employee->license_first_issue }}" id="license_first_issue" class="form-control" readonly />
-                                                    </div>
-                                                </div>
 
-                                                <div class="row g-4 mb-3">
-                                                    <div class="col mb-0">
-                                                        <label for="license_code" class="form-label">License Code</label>
-                                                        <input type="text" name="license_code" value="{{ $employee->license_code }}" id="license_code" class="form-control" placeholder="Enter License Code" readonly />
+                                                    <div class="row g-4 mb-3">
+                                                        <div class="col mb-0">
+                                                            <label for="license_code" class="form-label">License Code</label>
+                                                            <input type="text" name="license_code" value="{{ $employee->license_code }}" id="license_code" class="form-control" placeholder="Enter License Code" readonly />
+                                                        </div>
+                                                        <div class="col mb-0">
+                                                            <label for="license_expiry" class="form-label">License Expiry</label>
+                                                            <input type="date" name="license_expiry" value="{{ $employee->license_expiry }}" id="license_expiry" class="form-control" readonly />
+                                                        </div>
                                                     </div>
-                                                    <div class="col mb-0">
-                                                        <label for="license_expiry" class="form-label">License Expiry</label>
-                                                        <input type="date" name="license_expiry" value="{{ $employee->license_expiry }}" id="license_expiry" class="form-control" readonly />
-                                                    </div>
-                                                </div>
 
-                                                <div class="row g-4 mb-3">
-                                                    <div class="col mb-0">
-                                                        <label for="pdpr_first_issue" class="form-label">PDPR First Issue</label>
-                                                        <input type="date" name="pdpr_first_issue" value="{{ $employee->pdpr_first_issue }}" id="pdpr_first_issue" class="form-control" readonly />
-                                                    </div>
-                                                    <div class="col mb-0">
-                                                        <label for="pdpr_expiry" class="form-label">PDPR Expiry</label>
-                                                        <input type="date" name="pdpr_expiry" value="{{ $employee->pdpr_expiry }}" id="pdpr_expiry" class="form-control" readonly />
+                                                    <div class="row g-4 mb-3">
+                                                        <div class="col mb-0">
+                                                            <label for="pdpr_first_issue" class="form-label">PDPR First Issue</label>
+                                                            <input type="date" name="pdpr_first_issue" value="{{ $employee->pdpr_first_issue }}" id="pdpr_first_issue" class="form-control" readonly />
+                                                        </div>
+                                                        <div class="col mb-0">
+                                                            <label for="pdpr_expiry" class="form-label">PDPR Expiry</label>
+                                                            <input type="date" name="pdpr_expiry" value="{{ $employee->pdpr_expiry }}" id="pdpr_expiry" class="form-control" readonly />
+                                                        </div>
                                                     </div>
                                                 </div>
-                                            </div>
+                                            @endif
 
                                             <!-- Modal Footer -->
                                             <div class="modal-footer mt-4"> <!-- Added mt-4 for top margin -->
@@ -524,12 +486,9 @@
                                             </div>
                                         </div>
                                     </form>
-
-
                                 </div>
                             </div>
                         </div>
-
                     @endforeach
                     </tbody>
                 </table>
@@ -537,7 +496,7 @@
         </div>
     </div>
 @endsection
+
 @section('script')
     <script src="public/assets/js/tables-datatables-advanced.js"></script>
-
 @endsection

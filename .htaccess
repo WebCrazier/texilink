@@ -2,7 +2,7 @@
     RewriteEngine On
 
     # If your Laravel app is in a subdirectory, like /texilink
-    RewriteBase /texilink
+    RewriteBase /Texilink
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .

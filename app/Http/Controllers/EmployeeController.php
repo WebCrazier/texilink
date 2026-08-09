@@ -9,11 +9,9 @@ use Illuminate\Support\Str;
 
 class EmployeeController extends Controller
 {
-
-
     public function index()
     {
-        $users = User::all();
+        // $users = User::all();
         $employeeData = Employee::all();
         $employeeNames = Employee::pluck('first_name');
 
@@ -23,82 +21,73 @@ class EmployeeController extends Controller
             return $randomNumber . $lastThreeLetters;
         });
 
-        return view('employee.index', compact('users', 'employeeData', 'dummyEmployeeNames'));
+        return view('employee.index', compact( 'employeeData', 'dummyEmployeeNames'));
     }
-
-
 
     public function store(Request $request)
     {
-        $employee = new Employee();
-        $employee->user_id = $request->user_id;
-        $employee->first_name = $request->first_name;
-        $employee->middle_name = $request->middle_name;
-        $employee->last_name = $request->last_name;
-        $employee->known_as = $request->known_as;
-        $employee->id_number = $request->id_number;
-        $employee->primary_phone = $request->primary_phone;
-        $employee->secondary_phone = $request->secondary_phone;
-        $employee->email = $request->email;
-        $employee->address = $request->address;
-        $employee->next_of_kin = $request->next_of_kin;
-        $employee->next_of_kin_phone = $request->next_of_kin_phone;
-        $employee->role = $request->role;
+        $this->validate($request, [
+            'first_name' => 'required|string',
+            'last_name' => 'required|string',
+            'id_number' => 'required|string',
+            'primary_phone' => 'required|string',
+            'secondary_phone' => 'nullable|string',
+            'address' => 'required|string',
+            'next_of_kin' => 'required|string',
+            'next_of_kin_phone' => 'required|string',
+            'email' => 'required|email',
+            'license_number' => 'nullable|string',
+            'license_first_issue' => 'nullable|date',
+            'license_code' => 'nullable|string',
+            'license_expiry' => 'nullable|date',
+            'pdpr_first_issue' => 'nullable|date',
+            'pdpr_expiry' => 'nullable|date',
+        ]);
 
+        Employee::create($request->all());
 
-        $employee->license_number = $request->license_number;
-        $employee->license_first_issue = $request->license_first_issue;
-        $employee->license_code = $request->license_code;
-        $employee->license_expiry = $request->license_expiry;
-        $employee->pdpr_first_issue = $request->pdpr_first_issue;
-        $employee->pdpr_expiry = $request->pdpr_expiry;
-        $employee->save();
-
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Employee added successfully.');
     }
 
-    public function update(Request $request, Employee $employee,$id)
+    public function update(Request $request, $id)
     {
-        {
-            $employee =  Employee::find($id);
-            $employee->user_id = $request->user_id;
-            $employee->first_name = $request->first_name;
-            $employee->middle_name = $request->middle_name;
-            $employee->last_name = $request->last_name;
-            $employee->known_as = $request->known_as;
-            $employee->id_number = $request->id_number;
-            $employee->primary_phone = $request->primary_phone;
-            $employee->secondary_phone = $request->secondary_phone;
-            $employee->email = $request->email;
-            $employee->address = $request->address;
-            $employee->next_of_kin = $request->next_of_kin;
-            $employee->next_of_kin_phone = $request->next_of_kin_phone;
-            $employee->role = $request->role;
+        $employee = Employee::find($id);
 
+        $this->validate($request, [
+            'first_name' => 'required|string',
+            'last_name' => 'required|string',
+            'id_number' => 'required|string',
+            'primary_phone' => 'required|string',
+            'secondary_phone' => 'nullable|string',
+            'address' => 'required|string',
+            'next_of_kin' => 'required|string',
+            'next_of_kin_phone' => 'required|string',
+            'email' => 'required|email',
+            'license_number' => 'nullable|string',
+            'license_first_issue' => 'nullable|date',
+            'license_code' => 'nullable|string',
+            'license_expiry' => 'nullable|date',
+            'pdpr_first_issue' => 'nullable|date',
+            'pdpr_expiry' => 'nullable|date',
+        ]);
 
-            $employee->license_number = $request->license_number;
-            $employee->license_first_issue = $request->license_first_issue;
-            $employee->license_code = $request->license_code;
-            $employee->license_expiry = $request->license_expiry;
-            $employee->pdpr_first_issue = $request->pdpr_first_issue;
-            $employee->pdpr_expiry = $request->pdpr_expiry;
-            $employee->update();
-
-            return redirect()->back();
+        if ($employee) {
+            $employee->update($request->all());
+            return redirect()->back()->with('success', 'Employee updated successfully.');
         }
+
+        return redirect()->back()->with('error', 'Employee not found.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function delete( $id)
+    public function delete($id)
     {
+        $employee = Employee::find($id);
 
-        $employeeDelete = Employee::find($id);
-        if($employeeDelete){
-            $employeeDelete->delete();
+        if ($employee) {
+            $employee->delete();
+            return redirect()->back()->with('success', 'Employee deleted successfully.');
         }
 
-        return redirect()->back();
+        return redirect()->back()->with('error', 'Employee not found.');
     }
 }

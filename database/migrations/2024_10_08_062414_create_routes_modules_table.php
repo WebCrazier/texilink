@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
 
             $table->unsignedBigInteger('association_id')->nullable();
+            $table->foreign('association_id')->references('id')->on('associations')->onDelete('cascade');
             $table->string('route_number')->nullable();
             $table->string('start_point')->nullable();
             $table->string('start_point_link')->nullable();

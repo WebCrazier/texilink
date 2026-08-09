@@ -9,6 +9,28 @@ class Employee extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'user_id',
+        'first_name',
+        'middle_name',
+        'last_name',
+        'known_as',
+        'id_number',
+        'primary_phone',
+        'secondary_phone',
+        'email',
+        'address',
+        'next_of_kin',
+        'next_of_kin_phone',
+        'role',
+        'license_number',
+        'license_first_issue',
+        'license_code',
+        'license_expiry',
+        'pdpr_first_issue',
+        'pdpr_expiry',
+    ];
+
     public function user()
     {
         return $this->belongsTo(User::class);

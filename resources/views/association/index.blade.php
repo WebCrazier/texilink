@@ -30,46 +30,71 @@
                                 <input type="text" id="type" name="type" class="form-control" placeholder="Enter Type" required />
                             </div>
                         </div>
+
+ <!-- Province Dropdown -->
+ <div class="row mb-4">
+    <div class="col">
+        <label for="province" class="form-label">Province</label>
+        <select id="province" name="province" class="form-control" required>
+            <option value="">Select Province</option>
+            @foreach ($provinces as $province)
+                <option value="{{ $province->province }}">{{ $province->province }}</option>
+            @endforeach
+        </select>
+    </div>
+</div>
+
+<!-- City Dropdown -->
+<div class="row mb-4">
+    <div class="col">
+        <label for="city" class="form-label">City</label>
+        <select id="city" name="city" class="form-control" required>
+            <option value="">Select City</option>
+            <!-- City options will be dynamically populated using JavaScript -->
+        </select>
+    </div>
+</div>
+
                         <div class="row mb-4">
                             <div class="col">
                                 <label for="address" class="form-label">Address</label>
                                 <textarea id="address" name="address" class="form-control" placeholder="Enter Address"></textarea>
                             </div>
                         </div>
-                        <div class="row mb-4">
+                        {{-- <div class="row mb-4">
                             <div class="col">
                                 <label for="city" class="form-label">City</label>
-                                <input type="text" id="city" name="city" class="form-control" placeholder="Enter City" />
+                                <input type="text" id="city" name="city" class="form-control" placeholder="Enter City" required />
                             </div>
                         </div>
                         <div class="row mb-4">
                             <div class="col">
                                 <label for="province" class="form-label">Province</label>
-                                <input type="text" id="province" name="province" class="form-control" placeholder="Enter Province" />
+                                <input type="text" id="province" name="province" class="form-control" placeholder="Enter Province" required />
                             </div>
-                        </div>
+                        </div> --}}
                         <div class="row mb-4">
                             <div class="col">
                                 <label for="executive_committee" class="form-label">Executive Committee</label>
-                                <input type="text" id="executive_committee" name="executive_committee" class="form-control" placeholder="Enter Executive Committee" />
+                                <input type="text" id="executive_committee" name="executive_committee" class="form-control" placeholder="Enter Executive Committee" required />
                             </div>
                         </div>
                         <div class="row mb-4">
                             <div class="col">
                                 <label for="admin_staff" class="form-label">Admin Staff</label>
-                                <input type="text" id="admin_staff" name="admin_staff" class="form-control" placeholder="Enter Admin Staff" />
+                                <input type="text" id="admin_staff" name="admin_staff" class="form-control" placeholder="Enter Admin Staff" required />
                             </div>
                         </div>
                         <div class="row mb-4">
                             <div class="col">
                                 <label for="operation_staff" class="form-label">Operation Staff</label>
-                                <input type="text" id="operation_staff" name="operation_staff" class="form-control" placeholder="Enter Operation Staff" />
+                                <input type="text" id="operation_staff" name="operation_staff" class="form-control" placeholder="Enter Operation Staff" required />
                             </div>
                         </div>
                         <div class="row mb-4">
                             <div class="col">
                                 <label for="routes" class="form-label">Routes</label>
-                                <input type="text" id="routes" name="routes" class="form-control" placeholder="Enter Routes" />
+                                <input type="text" id="routes" name="routes" class="form-control" placeholder="Enter Routes" required />
                             </div>
                         </div>
                     </div>
@@ -176,37 +201,37 @@
                                             <div class="row mb-4">
                                                 <div class="col">
                                                     <label for="city" class="form-label">City</label>
-                                                    <input type="text" id="city" name="city" value="{{ $associations->city }}" class="form-control" placeholder="Enter City" />
+                                                    <input type="text" id="city" name="city" value="{{ $associations->city }}" class="form-control" placeholder="Enter City" required />
                                                 </div>
                                             </div>
                                             <div class="row mb-4">
                                                 <div class="col">
                                                     <label for="province" class="form-label">Province</label>
-                                                    <input type="text" id="province" name="province" value="{{ $associations->province }}" class="form-control" placeholder="Enter Province" />
+                                                    <input type="text" id="province" name="province" value="{{ $associations->province }}" class="form-control" placeholder="Enter Province" required />
                                                 </div>
                                             </div>
                                             <div class="row mb-4">
                                                 <div class="col">
                                                     <label for="executive_committee" class="form-label">Executive Committee</label>
-                                                    <input type="text" id="executive_committee" name="executive_committee" value="{{ $associations->executive_committee }}" class="form-control" placeholder="Enter Executive Committee" />
+                                                    <input type="text" id="executive_committee" name="executive_committee" value="{{ $associations->executive_committee }}" class="form-control" placeholder="Enter Executive Committee" required />
                                                 </div>
                                             </div>
                                             <div class="row mb-4">
                                                 <div class="col">
                                                     <label for="admin_staff" class="form-label">Admin Staff</label>
-                                                    <input type="text" id="admin_staff" name="admin_staff" value="{{ $associations->admin_staff }}" class="form-control" placeholder="Enter Admin Staff" />
+                                                    <input type="text" id="admin_staff" name="admin_staff" value="{{ $associations->admin_staff }}" class="form-control" placeholder="Enter Admin Staff" required />
                                                 </div>
                                             </div>
                                             <div class="row mb-4">
                                                 <div class="col">
                                                     <label for="operation_staff" class="form-label">Operation Staff</label>
-                                                    <input type="text" id="operation_staff" name="operation_staff" value="{{ $associations->operation_staff }}" class="form-control" placeholder="Enter Operation Staff" />
+                                                    <input type="text" id="operation_staff" name="operation_staff" value="{{ $associations->operation_staff }}" class="form-control" placeholder="Enter Operation Staff" required />
                                                 </div>
                                             </div>
                                             <div class="row mb-4">
                                                 <div class="col">
                                                     <label for="routes" class="form-label">Routes</label>
-                                                    <input type="text" id="routes" name="routes" value="{{ $associations->routes }}" class="form-control" placeholder="Enter Routes" />
+                                                    <input type="text" id="routes" name="routes" value="{{ $associations->routes }}" class="form-control" placeholder="Enter Routes" required />
                                                 </div>
                                             </div>
                                         </div>
@@ -310,4 +335,5 @@
 
 @section('script')
     <script src="public/assets/js/tables-datatables-advanced.js"></script>
+    
 @endsection

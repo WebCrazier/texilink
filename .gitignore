@@ -16,3 +16,8 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+PROJECT_CREDENTIALS.txt
+_check_login.php
+_cookies.txt
+storage/logs/_*.html
+*.log

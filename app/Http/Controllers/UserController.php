@@ -2,87 +2,98 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class UserController extends Controller
 {
-
-
-
-    public function index(){
+    public function index()
+    {
         $users = User::all();
-        return view('user.index',compact('users'));
+        return view('user.index', compact('users'));
     }
 
+    public function store(Request $request)
+    {
+        // Validate input
+        $request->validate([
+            'name' => 'required',
+            'email' => 'required|email|unique:users,email',
+            'role' => 'required',
+            'password' => 'required|min:8',
+        ]);
 
+        // Create new user
+        $user = new User();
+        $user->name = $request->input('name');
+        $user->email = $request->input('email');
+        $user->role = $request->input('role');
 
+        // Set permissions
+        $permissions = ['dashboard', 'user_list', 'employee', 'association', 'owner', 'vehicles', 'route_modules', 'rank_modules', 'fee_type', 'association_fee_list', 'provinces_and_cities'];
+        foreach ($permissions as $permission) {
+            $user->$permission = ($user->role === 'super_admin') ? 'yes' : ($request->has($permission) ? 'yes' : 'no');
+        }
 
-    public function store(Request $request){
-        
-            // Validate the form data
-            $validatedData = $request->validate([
-                'name' => 'required|string|max:255',
-                'email' => 'required|email|unique:users,email',
-                'role' => 'required',
-                'password' => 'required|string|min:8',
-            ]);
-           
-            // If validation passes, create the user
+        // Handle avatar
+        if ($request->hasFile('avatar')) {
+            $avatarPath = $request->file('avatar')->store('uploads', ['disk' => 'public']);
+            $user->user_avatar = $avatarPath;
+        }
 
-            $user = new User;
-            $user->name = $request->name;
-            $user->email = $request->email;
-            $user->role = $request->role;
-            $user->password = bcrypt($request->password);
-            $user->save();
+        // Hash the password before saving
+        $user->password = bcrypt($request->input('password'));
+        $user->save();
 
-            // Redirect after successful creation with a success message
-            return redirect()->route('user-list')->with('success', 'User created successfully');
-        
+        return redirect()->route('user-list')->with('success', 'User created successfully');
     }
 
-
-
-
-    public function delete($id){
+    public function delete($id)
+    {
         $user = User::find($id);
         $user->delete();
         return redirect()->route('user-list')->with('success', 'User deleted successfully');
     }
 
-
-
-
-
     public function update(Request $request, $id)
     {
-        // Find the user by ID
         $user = User::findOrFail($id);
-    
-        // Validate the form data
-        $validatedData = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email,' . $user->id,  // Ensure unique email, ignoring the current user's email
+
+        // Validate input
+        $request->validate([
+            'name' => 'required',
+            'email' => 'required|email|unique:users,email,' . $user->id,
             'role' => 'required',
-            'password' => 'nullable|string|min:8',  // Password is optional during update, but must be min 8 characters if provided
+            'password' => 'nullable|min:8', // Make password optional for updates
         ]);
-    
-        // Update the user data
-        $user->name = $validatedData['name'];
-        $user->email = $validatedData['email'];
-        $user->role = $validatedData['role'];
-    
-        // Check if password is provided, and if so, hash it and update
-        if (!empty($validatedData['password'])) {
-            $user->password = bcrypt($validatedData['password']);
+
+        $user->name = $request->input('name');
+        $user->email = $request->input('email');
+        $user->role = $request->input('role');
+
+        // Set all permissions to 'yes' if the role is 'super_admin'
+        $permissions = ['dashboard', 'user_list', 'employee', 'association', 'owner', 'vehicles', 'route_modules', 'rank_modules', 'fee_type', 'association_fee_list','provinces_and_cities'];
+        foreach ($permissions as $permission) {
+            $user->$permission = ($request->role === 'super_admin') ? 'yes' : ($request->has($permission) ? 'yes' : 'no');
         }
-    
-        // Save the updated user details
+
+        // Handle avatar
+        if ($request->hasFile('avatar')) {
+            if ($user->user_avatar && Storage::disk('public')->exists($user->user_avatar)) {
+                Storage::disk('public')->delete($user->user_avatar);
+            }
+            $avatarPath = $request->file('avatar')->store('uploads', ['disk' => 'public']);
+            $user->user_avatar = $avatarPath;
+        }
+
+        // Hash the password if provided (for updating the password)
+        if ($request->filled('password')) {
+            $user->password = bcrypt($request->input('password'));
+        }
+
         $user->save();
-    
-        // Redirect back to the user list with a success message
+
         return redirect()->route('user-list')->with('success', 'User updated successfully.');
     }
-    
 }

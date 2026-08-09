@@ -18,6 +18,18 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->string('role')->nullable();
+            $table->string('dashboard')->default('no');
+            $table->string('user_list')->default('no');
+            $table->string('employee')->default('no');
+            $table->string('association')->default('no');
+            $table->string('owner')->default('no');
+            $table->string('vehicles')->default('no');
+            $table->string('route_modules')->default('no');
+            $table->string('rank_modules')->default('no');
+            $table->string('fee_type')->default('no');
+            $table->string('association_fee_list')->default('no');
+            $table->string('provinces_and_cities')->default('no');
+            $table->string('user_avatar')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

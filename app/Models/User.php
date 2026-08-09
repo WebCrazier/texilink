@@ -46,4 +46,14 @@ class User extends Authenticatable
     {
         return $this->hasOne(Employee::class);
     }
+
+    public function rankModule()
+    {
+        return $this->hasOne(RankModules::class, 'rank_marshal_id');
+        }
+
+        public function avatar()
+        {
+            return $this->hasOne(Avatar::class);
+        }
 }
